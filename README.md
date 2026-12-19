@@ -1,4 +1,4 @@
-# 此fork仅编译了新apk，exe程序请到原作者的仓库下载。
+# 此fork编译了Windows和apk以实现在安卓12以上系统可正常运行，并以小窗形式启动。
 
 # AudioShare - 将 Windows 音频实时分享到安卓设备
 

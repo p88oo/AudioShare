@@ -88,6 +88,27 @@ public class MainActivity extends AppCompatActivity {
         managerSwitch.setOnClickListener(this::onHttpServerRunningChanged);
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        SmallWindow.apply(this);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        // 电脑端每次 adb 拉起都会走这里，按当前窗口形态同步一次布局
+        SmallWindow.reset();
+        SmallWindow.apply(this);
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        SmallWindow.syncScale(this);
+    }
+
     private void onHttpServerRunningChanged(View v) {
         if(tcpService == null) return;
         tcpService.setHttpRunning(managerSwitch.isChecked());

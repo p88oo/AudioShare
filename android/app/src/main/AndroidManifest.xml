@@ -26,10 +26,13 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="36">
 
+        <!-- resizeableActivity：允许以 freeform（HyperOS/MIUI 小窗）打开 -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:launchMode="singleInstance">
+            android:launchMode="singleInstance"
+            android:resizeableActivity="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboardHidden|layoutDirection|density|uiMode">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
