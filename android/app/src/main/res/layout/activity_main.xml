@@ -90,8 +90,11 @@
             android:gravity="center"/>
         <TextView
             android:id="@+id/managerText"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:ellipsize="end"
             android:gravity="center" />
     </LinearLayout>
 
