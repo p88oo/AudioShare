@@ -1,4 +1,4 @@
-﻿using Microsoft.Toolkit.Uwp.Notifications;
+using Microsoft.Toolkit.Uwp.Notifications;
 using NAudio.Wave;
 using SharpAdbClient;
 using System;
@@ -350,7 +350,8 @@ namespace AudioShare
             string result = await Utils.RunAdbShellCommandAsync(adbClient, "dumpsys package com.picapico.audioshare|grep versionName", device);
             if (result.Contains(Utils.VersionName))
             {
-                await Utils.RunAdbShellCommandAsync(adbClient, "am start -W -n com.picapico.audioshare/.MainActivity", device);
+                // --windowingMode 5：以 freeform（HyperOS/MIUI 小窗）拉起，而不是全屏
+                await Utils.RunAdbShellCommandAsync(adbClient, "am start -W --windowingMode 5 -n com.picapico.audioshare/.MainActivity", device);
                 return true;
             }
             string appPath = Process.GetCurrentProcess()?.MainModule.FileName ?? string.Empty;
@@ -376,7 +377,7 @@ namespace AudioShare
             result = await Utils.RunAdbShellCommandAsync(adbClient, "dumpsys package com.picapico.audioshare|grep versionName", device);
             if (result.Contains(Utils.VersionName))
             {
-                await Utils.RunAdbShellCommandAsync(adbClient, "am start -W -n com.picapico.audioshare/.MainActivity", device);
+                await Utils.RunAdbShellCommandAsync(adbClient, "am start -W --windowingMode 5 -n com.picapico.audioshare/.MainActivity", device);
                 return true;
             }
             MessageBox.Show(Application.Current.MainWindow,
